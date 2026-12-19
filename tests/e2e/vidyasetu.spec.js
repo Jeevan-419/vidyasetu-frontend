@@ -79,7 +79,12 @@ test.describe.serial('VidyaSetu Automated Student Lifecycle Testing', () => {
     await page.fill('#attendance-search-name', testFirstName);
     await page.click('#btn-start-rollcall');
 
-    const saveAttendanceBtn = page.locator('button:has-text("Save Attendance"), #btn-save-attendance').first();
+    const presentBtn = page.locator('button:has-text("P")').first();
+    if (await presentBtn.isVisible()) {
+      await presentBtn.click();
+    }
+
+    const saveAttendanceBtn = page.locator('#btn-save-attendance');
     const attendanceResPromise = page.waitForResponse(
       (res) => res.url().includes('/api/attendance') && res.request().method() === 'POST'
     );
