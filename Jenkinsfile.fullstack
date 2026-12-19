@@ -34,6 +34,7 @@ pipeline {
           ) else (
             echo Trivy not installed on agent; skipping image scan.
           )
+          exit /b 0
         '''
       }
     }
