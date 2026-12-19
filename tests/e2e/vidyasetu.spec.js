@@ -71,6 +71,7 @@ test.describe.serial('VidyaSetu Automated Student Lifecycle Testing', () => {
   });
 
   test('TEST 3: Attendance (Mark & Save)', async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-12-21T09:05:00') });
     await loginAsAdmin(page);
 
     await page.locator('#nav-attendance, a:has-text("Attendance"), button:has-text("Attendance")').first().click();
