@@ -1,0 +1,61 @@
+pipeline {
+  agent any
+
+  environment {
+    E2E_BASE_URL = 'http://localhost:3100'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Build & Start Full Stack') {
+      steps {
+        bat 'docker compose -p vidyasetu-fullstack -f docker-compose.fullstack.yml up -d --build --wait'
+      }
+    }
+
+    stage('API Health Check') {
+      steps {
+        bat 'powershell -NoProfile -Command "for ($i=0; $i -lt 20; $i++) { try { $fe = Invoke-WebRequest -Uri http://localhost:3100 -UseBasicParsing -TimeoutSec 2; $be = Invoke-WebRequest -Uri http://localhost:3100/api/health -UseBasicParsing -TimeoutSec 2; if ($fe.StatusCode -eq 200 -and $be.StatusCode -eq 200) { exit 0 } } catch {}; Start-Sleep -Seconds 2 }; exit 1"'
+      }
+    }
+
+    stage('Trivy Scan') {
+      steps {
+        bat '''
+          where trivy >nul 2>&1
+          if %ERRORLEVEL%==0 (
+            trivy image --exit-code 0 --severity HIGH,CRITICAL vidyasetu-fullstack-backend || true
+            trivy image --exit-code 0 --severity HIGH,CRITICAL vidyasetu-fullstack-frontend || true
+          ) else (
+            echo Trivy not installed on agent; skipping image scan.
+          )
+        '''
+      }
+    }
+
+    stage('Playwright E2E Tests') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'vidyasetu-e2e-creds', usernameVariable: 'TEST_USER', passwordVariable: 'TEST_PASSWORD')]) {
+          dir('tests/e2e') {
+            bat 'npm install'
+            bat 'npx playwright install chromium'
+            bat 'npx playwright test'
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      junit allowEmptyResults: true, testResults: 'tests/e2e/test-results/e2e-junit.xml'
+      archiveArtifacts artifacts: 'tests/e2e/test-results/**', allowEmptyArchive: true
+      bat(script: 'docker compose -p vidyasetu-fullstack -f docker-compose.fullstack.yml down -v --remove-orphans', returnStatus: true)
+    }
+  }
+}
