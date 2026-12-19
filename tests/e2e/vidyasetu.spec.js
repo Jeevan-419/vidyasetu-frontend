@@ -85,6 +85,11 @@ test.describe.serial('VidyaSetu Automated Student Lifecycle Testing', () => {
     }
 
     const saveAttendanceBtn = page.locator('#btn-save-attendance');
+    await expect(
+      saveAttendanceBtn,
+      'PRECONDITION: Attendance 20-minute window has expired or is locked (#btn-save-attendance is disabled).'
+    ).toBeEnabled({ timeout: 5000 });
+
     const attendanceResPromise = page.waitForResponse(
       (res) => res.url().includes('/api/attendance') && res.request().method() === 'POST'
     );
