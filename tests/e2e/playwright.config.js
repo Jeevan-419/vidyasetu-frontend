@@ -16,7 +16,7 @@ module.exports = defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL || 'http://localhost:3100',
     screenshot: 'on',
-    video: 'on',
+    video: 'retain-on-failure',
     trace: 'retain-on-failure',
     headless: true,
   },
