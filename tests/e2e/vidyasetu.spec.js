@@ -56,6 +56,7 @@ test.describe.serial('VidyaSetu Automated Student Lifecycle Testing', () => {
     await page.fill('#student-roll', testRollNumber);
     await page.fill('#student-parent-name', 'E2E Parent');
     await page.fill('#student-parent-phone', '9999999999');
+    await page.fill('#student-address', '123 E2E Test Street, Bengaluru 560001');
 
     const createResponsePromise = page.waitForResponse(
       (res) => res.url().includes('/api/students') && res.request().method() === 'POST'
