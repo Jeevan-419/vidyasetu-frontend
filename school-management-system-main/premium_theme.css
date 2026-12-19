@@ -1,0 +1,1238 @@
+/* ==========================================================================
+   Vidyasetu Digital - Premium ERP Overhaul Theme (Glassmorphism & Neon Glow Edition)
+   ========================================================================== */
+
+/* 1. Base Variables & Modern Design System */
+:root {
+  --font-english: 'Inter', 'Poppins', sans-serif;
+  --font-headings: 'Outfit', 'Poppins', sans-serif;
+  --font-hindi: 'Outfit', 'Poppins', sans-serif;
+  --font-devanagari: 'Outfit', 'Poppins', sans-serif;
+
+  /* Premium Heritage Palette (Enhanced HSL tailormade colors) */
+  --primary-glow: rgba(230, 81, 0, 0.15);
+  --success-glow: rgba(19, 136, 8, 0.15);
+  --danger-glow: rgba(211, 47, 47, 0.15);
+  --blue-glow: rgba(0, 45, 98, 0.15);
+
+  /* Light Glassmorphism Specs */
+  --glass-bg: rgba(255, 253, 249, 0.7);
+  --glass-card-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(226, 215, 195, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+  --glass-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Overrides for vanilla variables */
+  --color-bg-base: #f8fafc;
+  --color-bg-card: var(--glass-card-bg);
+  --color-border: var(--glass-border);
+  --shadow-md: var(--glass-shadow);
+  --shadow-lg: 0 12px 40px 0 rgba(31, 38, 135, 0.1);
+  --border-radius-md: 16px;
+  --border-radius-lg: 24px;
+}
+
+/* 2. Premium Dark Mode Variables */
+[data-theme="dark"] {
+  --color-bg-base: #090d16;
+  --glass-bg: rgba(15, 23, 42, 0.75);
+  --glass-card-bg: rgba(22, 30, 49, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+
+  --color-bg-card: var(--glass-card-bg);
+  --color-border: var(--glass-border);
+  --color-text-main: #f1f5f9;
+  --color-text-muted: #94a3b8;
+
+  --color-saffron: #f97316;
+  --color-saffron-light: rgba(249, 115, 22, 0.15);
+  --color-saffron-hover: #ea580c;
+  --color-green: #22c55e;
+  --color-green-light: rgba(34, 197, 94, 0.15);
+  --color-green-hover: #16a34a;
+  --color-blue: #38bdf8;
+  --sidebar-bg: #090e18;
+  --color-blue-light: #0f172a;
+  --color-blue-hover: #1e293b;
+  --color-accent-gold: #fbbf24;
+
+  --primary-glow: rgba(249, 115, 22, 0.25);
+  --success-glow: rgba(34, 197, 94, 0.25);
+  --danger-glow: rgba(239, 68, 68, 0.25);
+  --blue-glow: rgba(56, 189, 248, 0.25);
+  
+  --shadow-md: var(--glass-shadow);
+  --shadow-lg: 0 16px 48px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* 3. Base Element Typography Overrides */
+body {
+  font-family: var(--font-english);
+  background-color: var(--color-bg-base);
+  background-image: radial-gradient(circle at 10% 20%, var(--primary-glow) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, var(--success-glow) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Premium Traditional Jaali Opacity Control */
+.jaali-bg-pattern {
+  opacity: 0.15;
+}
+[data-theme="dark"] .jaali-bg-pattern {
+  opacity: 0.08;
+  filter: invert(1);
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-saffron);
+}
+
+/* 4. Glassmorphism Card Style overrides */
+.panel-card,
+.stats-card,
+.student-card,
+.weather-widget,
+.modal-content,
+.shloka-card,
+.payment-details-card {
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              box-shadow 0.3s ease, 
+              border-color 0.3s ease !important;
+}
+
+.panel-card:hover,
+.stats-card:hover,
+.student-card:hover,
+.weather-widget:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-lg) !important;
+  border-color: var(--color-saffron) !important;
+}
+
+/* Light Mode Card Inner Details */
+.stats-details .stats-title {
+  font-family: var(--font-headings);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.stats-details .stats-value {
+  font-family: var(--font-headings);
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+/* Neon Borders for Stats Cards */
+.stats-card.saffron-border { border-left: 5px solid var(--color-saffron) !important; }
+.stats-card.green-border { border-left: 5px solid var(--color-green) !important; }
+.stats-card.gold-border { border-left: 5px solid var(--color-accent-gold) !important; }
+.stats-card.blue-border { border-left: 5px solid var(--color-blue) !important; }
+
+/* 5. Better Sidebar UI */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.05);
+}
+[data-theme="dark"] .sidebar {
+  box-shadow: 10px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-brand {
+  padding: 24px 20px;
+}
+
+.brand-logo {
+  border: 2px solid var(--color-saffron);
+  box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.brand-title {
+  font-family: var(--font-headings);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nav-menu {
+  padding: 10px 14px;
+}
+
+.nav-item {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 4px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-saffron);
+  transform: translateX(6px);
+}
+
+[data-theme="dark"] .nav-item:hover {
+  color: #fff;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, var(--color-saffron) 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px var(--primary-glow) !important;
+}
+
+.shloka-card {
+  margin: 15px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* 6. Header Overhaul */
+.app-header {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0 24px;
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(15, 23, 42, 0.8) !important;
+}
+
+/* Interactive Search Bar */
+.header-search {
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 8px 16px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.3s ease;
+}
+
+.header-search:focus-within {
+  width: 380px;
+  border-color: var(--color-saffron) !important;
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Header Buttons styling */
+.header-btn {
+  border-radius: 12px;
+  padding: 8px 16px;
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s ease;
+}
+.header-btn:hover {
+  background: var(--color-saffron-light);
+  border-color: var(--color-saffron);
+  transform: translateY(-1px);
+}
+
+/* Notifications Bell Badge Pulse */
+.notification-bell .badge {
+  animation: pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(211, 47, 47, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+}
+
+/* Dropdown styling */
+.dropdown-menu {
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  animation: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.dropdown-item {
+  padding: 12px 20px;
+  font-family: var(--font-headings);
+  font-weight: 500;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .dropdown-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* 7. Premium Quick Actions Panel styling */
+.quick-actions-container {
+  margin-top: 24px;
+}
+
+.quick-actions-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.quick-action-btn {
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-family: var(--font-headings);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.2s ease, 
+              border-color 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-saffron);
+}
+
+.quick-action-icon {
+  font-size: 1.8rem;
+  background: var(--color-saffron-light);
+  color: var(--color-saffron);
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.quick-action-btn:hover .quick-action-icon {
+  transform: rotate(8deg) scale(1.1);
+}
+
+/* 8. Shimmering Loading Skeleton Styles */
+.skeleton-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.skeleton-header {
+  height: 60px;
+  width: 250px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.skeleton-card {
+  height: 110px;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.skeleton-row-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.skeleton-panel {
+  height: 350px;
+  border-radius: 16px;
+}
+
+.skeleton-element {
+  background: linear-gradient(90deg, 
+    var(--glass-card-bg) 25%, 
+    rgba(255, 153, 51, 0.05) 37%, 
+    var(--glass-card-bg) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+  border: 1px solid var(--glass-border);
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 9. Professional Spacing and Layout alignment */
+.dashboard-grid {
+  gap: 20px !important;
+  margin-bottom: 24px;
+}
+
+.dashboard-main-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr !important;
+  gap: 24px !important;
+}
+
+/* Festival lists visual touchups */
+.festival-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.festival-item {
+  border-radius: 12px !important;
+  border: 1px solid var(--glass-border) !important;
+  padding: 10px 14px !important;
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.2s ease;
+}
+
+.festival-item:hover {
+  background: var(--color-saffron-light) !important;
+  transform: translateX(4px);
+}
+
+/* Circular charts custom look */
+.circular-charts-row {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.circular-chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-headings);
+  font-weight: 600;
+}
+
+/* Modern Student Cards Grid styling */
+.student-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 24px !important;
+}
+
+.student-card {
+  padding: 20px !important;
+}
+
+.student-avatar-circle {
+  border: 2px solid var(--color-saffron);
+  box-shadow: 0 4px 10px var(--primary-glow);
+  font-family: var(--font-headings);
+  font-weight: 700;
+}
+
+.student-card-action-buttons .card-action-btn {
+  border-radius: 10px !important;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.student-card-action-buttons .card-action-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Modal premium style override */
+.modal {
+  background: rgba(9, 13, 22, 0.6) !important;
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  border-radius: 24px !important;
+  padding: 24px !important;
+}
+
+.modal-header h2 {
+  font-family: var(--font-headings);
+  font-weight: 800;
+}
+
+/* Forms premium styling */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--glass-card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  color: var(--color-text-main) !important;
+  transition: all 0.25s ease;
+}
+
+.input-wrapper-login input {
+  background: var(--glass-card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 10px !important;
+  padding: 12px 12px 12px 45px !important;
+  color: var(--color-text-main) !important;
+  transition: all 0.25s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover,
+.input-wrapper-login input:hover {
+  border-color: var(--color-saffron) !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.input-wrapper-login input:focus {
+  border-color: var(--color-saffron) !important;
+  box-shadow: 0 0 0 3px var(--primary-glow) !important;
+  outline: none;
+}
+
+/* 10. Responsive Design Improvements */
+@media (max-width: 1024px) {
+  .dashboard-main-row {
+    grid-template-columns: 1fr !important;
+  }
+  .skeleton-row-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid, .skeleton-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .sidebar {
+    border-right: none;
+  }
+  body.sidebar-collapsed .main-container {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-grid, .skeleton-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .app-header {
+    padding: 0 15px;
+  }
+  .header-search {
+    display: none; /* Hide global search in header on very small screens, use page search instead */
+  }
+}
+
+/* Brand Logo SVG overrides for Dark Mode */
+[data-theme="dark"] .brand-icon path[stroke="#FF9933"],
+[data-theme="dark"] .login-brand-icon path[stroke="#FF9933"] {
+  stroke: var(--color-saffron) !important;
+}
+[data-theme="dark"] .brand-icon circle[fill="#003366"],
+[data-theme="dark"] .login-brand-icon circle[fill="#003366"] {
+  fill: var(--color-blue) !important;
+}
+[data-theme="dark"] .brand-icon path[fill="#138808"],
+[data-theme="dark"] .login-brand-icon path[fill="#138808"] {
+  fill: var(--color-green) !important;
+}
+
+/* 11. Teachers Management Module Custom Styles */
+.teacher-card {
+  border-bottom: 4px solid var(--color-saffron) !important;
+}
+
+.schedule-table {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.schedule-table th {
+  background: var(--color-saffron-light) !important;
+  color: var(--color-saffron) !important;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  padding: 10px 8px !important;
+}
+
+[data-theme="dark"] .schedule-table th {
+  background: rgba(249, 115, 22, 0.15) !important;
+  color: var(--color-saffron) !important;
+}
+
+.schedule-table td {
+  padding: 10px 8px !important;
+  border: 1px solid var(--glass-border);
+}
+
+.attendance-status-badge.present {
+  background: var(--color-green-light) !important;
+  color: var(--color-green) !important;
+  font-weight: 700;
+}
+
+.attendance-status-badge.absent {
+  background: var(--color-saffron-light) !important;
+  color: var(--color-saffron) !important;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .attendance-status-badge.present {
+  background: rgba(34, 197, 94, 0.15) !important;
+  color: #22c55e !important;
+}
+
+[data-theme="dark"] .attendance-status-badge.absent {
+  background: rgba(249, 115, 22, 0.15) !important;
+  color: #f97316 !important;
+}
+
+/* Redesigned Teacher Cards */
+.teacher-card {
+  border-radius: 20px !important;
+  border-bottom: 4px solid var(--color-saffron) !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.teacher-card:hover {
+  transform: translateY(-8px) scale(1.015) !important;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12) !important;
+  border-color: var(--color-saffron) !important;
+}
+
+.teacher-avatar-circle {
+  width: 55px !important;
+  height: 55px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  font-family: var(--font-headings) !important;
+  background: linear-gradient(135deg, var(--color-saffron-light), #FFE6D5) !important;
+  color: var(--color-saffron) !important;
+  border: 2px solid var(--color-saffron) !important;
+  box-shadow: 0 4px 10px rgba(230, 81, 0, 0.15) !important;
+  flex-shrink: 0 !important;
+}
+
+[data-theme="dark"] .teacher-avatar-circle {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.05)) !important;
+  color: var(--color-saffron) !important;
+  border-color: var(--color-saffron) !important;
+}
+
+/* Redesigned Teacher Details Split Modal */
+.teacher-profile-layout {
+  display: grid !important;
+  grid-template-columns: 1fr 1.6fr !important;
+  gap: 28px !important;
+  padding: 15px 0 !important;
+}
+
+.profile-info-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  border-right: 1px solid var(--color-border) !important;
+  padding-right: 28px !important;
+}
+
+@media (max-width: 768px) {
+  .teacher-profile-layout {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .profile-info-sidebar {
+    border-right: none !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    padding-right: 0 !important;
+    padding-bottom: 24px !important;
+  }
+}
+
+/* Timetable styling enhancement */
+.schedule-table {
+  border-collapse: collapse !important;
+  background: var(--glass-card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.schedule-table th, .schedule-table td {
+  padding: 12px 10px !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+/* Smooth fade in animation for modal views */
+.modal-content {
+  animation: slideInUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- 5. Global Clock & Live Scheduler Premium UI --- */
+.live-clock-card {
+  background: var(--glass-card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-radius: var(--border-radius-lg) !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.live-clock-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-saffron), var(--color-blue));
+}
+
+.live-clock-time {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  animation: clockPulse 2s infinite ease-in-out;
+}
+
+@keyframes clockPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+}
+
+.active-class-box {
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.active-class-box.status-active {
+  border-left: 4px solid var(--color-green) !important;
+}
+
+.active-class-box.status-weekend {
+  border-left: 4px solid var(--color-text-muted) !important;
+}
+
+.active-class-box.status-free {
+  border-left: 4px solid var(--color-saffron) !important;
+}
+
+.exam-widget {
+  transition: all 0.3s ease;
+}
+
+.exam-widget.status-running {
+  background: rgba(220, 38, 38, 0.05) !important;
+  border: 1px solid rgba(220, 38, 38, 0.2) !important;
+  padding: 12px;
+  border-radius: 12px;
+  animation: examPulse 2.5s infinite alternate;
+}
+
+@keyframes examPulse {
+  0% { box-shadow: 0 0 5px rgba(220, 38, 38, 0.1); }
+  100% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.25); }
+}
+
+.sim-controls-row button {
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--color-text-main);
+  transition: all 0.25s ease;
+}
+
+.sim-controls-row button:hover {
+  background: var(--color-blue-light);
+  border-color: var(--color-blue);
+  transform: translateY(-1px);
+}
+
+.sim-controls-row button#sim-reset-clock:hover {
+  background: var(--color-saffron-light);
+  border-color: var(--color-saffron);
+  color: var(--color-saffron) !important;
+}
+
+/* --- 6. Redesigned Teacher Profile Detail Modal --- */
+
+#teacher-profile-modal {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.4) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: opacity 0.3s ease !important;
+}
+
+#teacher-profile-modal.hidden {
+  display: none !important;
+}
+
+
+/* Modal Content Box */
+.teacher-profile-modal-content {
+  width: 90vw !important;
+  max-width: 1300px !important;
+  height: 85vh !important;
+  max-height: 85vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden !important;
+  animation: modalScaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Header */
+.teacher-profile-modal-content .modal-header {
+  padding: 20px 32px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+.teacher-profile-modal-content .modal-header h2 {
+  font-family: var(--font-headings) !important;
+  font-weight: 700 !important;
+  color: var(--color-blue) !important;
+  margin: 0 !important;
+  font-size: 1.4rem !important;
+}
+
+/* Close Button */
+.teacher-profile-modal-content .close-modal-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--color-text-main) !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.3rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.teacher-profile-modal-content .close-modal-btn:hover {
+  background: var(--color-saffron) !important;
+  color: white !important;
+  border-color: var(--color-saffron) !important;
+  transform: rotate(90deg);
+}
+
+/* Two-Panel Body Layout */
+.teacher-profile-body-layout {
+  display: grid !important;
+  grid-template-columns: 30% 70% !important;
+  flex: 1 !important;
+  overflow: hidden !important;
+}
+
+/* Left Panel Sidebar */
+.profile-info-sidebar {
+  padding: 32px !important;
+  border-right: 1px solid var(--glass-border) !important;
+  background: rgba(0, 0, 0, 0.01) !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Avatar Container */
+.profile-info-sidebar .avatar-container {
+  width: 120px !important;
+  height: 120px !important;
+  border-radius: 50% !important;
+  padding: 4px !important;
+  background: linear-gradient(135deg, var(--color-saffron), var(--color-blue)) !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+#tp-avatar {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  background: var(--color-bg-card) !important;
+  color: var(--color-blue) !important;
+  font-size: 2.8rem !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.profile-info-sidebar h3 {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: var(--color-blue) !important;
+  margin: 0 0 6px 0 !important;
+  text-align: center !important;
+}
+
+#tp-id {
+  font-size: 0.8rem !important;
+  background: var(--color-saffron-light) !important;
+  color: var(--color-saffron) !important;
+  padding: 4px 12px !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  margin-bottom: 24px !important;
+  border: 1px solid rgba(255, 153, 51, 0.2) !important;
+  display: inline-block !important;
+}
+
+/* Fields list styling */
+.profile-fields-list {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  border-top: 1px solid var(--glass-border) !important;
+  padding-top: 24px !important;
+}
+
+.profile-field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  text-align: left !important;
+  width: 100% !important;
+}
+
+.profile-field .field-label {
+  font-size: 0.75rem !important;
+  color: var(--color-text-muted) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.profile-field .field-value {
+  font-size: 0.95rem !important;
+  color: var(--color-text-main) !important;
+  font-weight: 700 !important;
+}
+
+/* Right Panel Sidebar */
+.profile-schedule-main {
+  padding: 32px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+
+.schedule-header-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 2px solid var(--color-saffron-light) !important;
+  padding-bottom: 12px !important;
+}
+
+.schedule-header-row h4 {
+  color: var(--color-blue) !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+.schedule-badge {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  color: var(--color-blue) !important;
+  background: var(--color-blue-light) !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+}
+
+/* Timetable Table Wrapper with scroll */
+.timetable-table-wrapper {
+  width: 100% !important;
+  overflow-x: auto !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02) !important;
+}
+
+/* Modern Timetable Styling */
+.timetable-table-wrapper .schedule-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.95rem !important;
+  text-align: center !important;
+  min-width: 750px !important;
+}
+
+.timetable-table-wrapper .schedule-table th {
+  background: var(--color-blue-light) !important;
+  color: var(--color-blue) !important;
+  padding: 14px 12px !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid var(--glass-border) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+}
+
+.timetable-table-wrapper .schedule-table th .slot-time {
+  display: block !important;
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  opacity: 0.8 !important;
+  margin-top: 2px !important;
+}
+
+.timetable-table-wrapper .schedule-table td {
+  padding: 14px 12px !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.timetable-table-wrapper .schedule-table tr:hover td {
+  background: rgba(255, 153, 51, 0.02) !important;
+}
+
+.timetable-table-wrapper .schedule-table td:first-child {
+  font-weight: 700 !important;
+  text-align: left !important;
+  background: rgba(0,0,0,0.02) !important;
+  border-right: 1px solid var(--glass-border) !important;
+  position: sticky !important;
+  left: 0 !important;
+  z-index: 5 !important;
+}
+
+/* Assign Section */
+.assign-teacher-section {
+  background: rgba(255, 153, 51, 0.03) !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 153, 51, 0.15) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important;
+}
+
+.assign-section-title h4 {
+  margin: 0 0 4px 0 !important;
+  color: var(--color-saffron) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+}
+
+.assign-section-title p {
+  margin: 0 !important;
+  font-size: 0.8rem !important;
+  color: var(--color-text-muted) !important;
+}
+
+.assign-controls-row {
+  display: flex !important;
+  gap: 16px !important;
+  flex-grow: 1 !important;
+  justify-content: flex-end !important;
+}
+
+.assign-select-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  min-width: 130px !important;
+}
+
+.assign-select-group label {
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  color: var(--color-text-muted) !important;
+}
+
+.assign-select-group select {
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--glass-border) !important;
+  background: var(--color-bg-base) !important;
+  color: var(--color-text-main) !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  transition: all 0.25s ease !important;
+  cursor: pointer !important;
+}
+
+.assign-select-group select:hover {
+  border-color: var(--color-saffron) !important;
+}
+
+.assign-select-group select:focus {
+  border-color: var(--color-saffron) !important;
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.15) !important;
+}
+
+/* Footer Section */
+.teacher-profile-modal-content .modal-footer {
+  padding: 16px 32px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-top: 1px solid var(--glass-border) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Save Changes button styling */
+#tp-assign-btn {
+  background: var(--color-saffron) !important;
+  color: white !important;
+  padding: 10px 24px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(230, 81, 0, 0.2) !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+}
+
+#tp-assign-btn:hover {
+  background: var(--color-saffron-hover) !important;
+  box-shadow: 0 6px 20px rgba(230, 81, 0, 0.3) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+#close-profile-btn {
+  padding: 10px 20px !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] #tp-avatar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+[data-theme="dark"] .timetable-table-wrapper .schedule-table td:first-child {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 992px) {
+  .teacher-profile-modal-content {
+    height: 90vh !important;
+    max-height: 90vh !important;
+  }
+  .teacher-profile-body-layout {
+    grid-template-columns: 1fr !important;
+    overflow-y: auto !important;
+  }
+  .profile-info-sidebar {
+    border-right: none !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    overflow-y: visible !important;
+  }
+  .profile-schedule-main {
+    overflow-y: visible !important;
+  }
+}
+
+
+
+

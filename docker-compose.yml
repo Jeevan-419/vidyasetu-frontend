@@ -1,0 +1,6 @@
+services:
+  frontend:
+    image: ${DOCKERHUB_USER}/vidyasetu-frontend:latest
+    container_name: vidyasetu-frontend
+    ports:
+      - "3000:80"
