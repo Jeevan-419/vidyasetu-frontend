@@ -79,7 +79,7 @@ test.describe.serial('VidyaSetu Automated Student Lifecycle Testing', () => {
     await page.fill('#attendance-search-name', testFirstName);
     await page.click('#btn-start-rollcall');
 
-    const presentBtn = page.locator('button:has-text("P")').first();
+    const presentBtn = page.getByRole('button', { name: 'P', exact: true }).first();
     if (await presentBtn.isVisible()) {
       await presentBtn.click();
     }
